@@ -25,7 +25,8 @@ What's included:
 - **File icons** with the Gruvbox Typed themes: AI assistant folders (`.claude`, `.codex`, `.cursor`, `.gemini`,
   `.junie`, `.windsurf`), uv (`uv.lock`, `uv.toml`), Poetry (`poetry.lock`, `poetry.toml`),
   Ruff (`ruff.toml`, `.ruff.toml`), ty (`ty.toml`), Pyrefly (`pyrefly.toml`), `.gitignore`,
-  `.pre-commit-config.yaml` and `.pre-commit-hooks.yaml`.
+  `.pre-commit-config.yaml`, `.pre-commit-hooks.yaml`, MCP configs (`*.mcp.json`), `CLAUDE*.md`, GitLab folders
+  (`.gitlab*`), GitLab CI (`*.gitlab-ci.yml`) and `README.md`.
 
 Both colors can be changed in <kbd>Settings</kbd> | <kbd>Editor</kbd> | <kbd>Color Scheme</kbd> | <kbd>Python Type Hints</kbd>
 and work with any color scheme (they fall back to the scheme's built-in name and class reference colors).
@@ -143,6 +144,9 @@ Requires JDK 21. The plugin is built against PyCharm 2026.3 and supports IDE bui
 - Inspired by [jdinhify/vscode-theme-gruvbox](https://github.com/jdinhify/vscode-theme-gruvbox).
 - uv, Poetry, Ruff, Pyrefly and `.gitignore` icons, folder shape: [IntelliJ Community](https://github.com/JetBrains/intellij-community) by JetBrains, Apache 2.0 License.
 - `.pre-commit-config.yaml` icon: based on the [pre-commit](https://pre-commit.com) logo.
+- MCP icon: based on the [Model Context Protocol](https://modelcontextprotocol.io) logo. GitLab icons: the
+  [GitLab](https://about.gitlab.com/press/press-kit/) tanuki logo.
+- `CLAUDE.md` icon: the Claude logo by Anthropic.
 - AI assistant badges are simplified drawings that only mark the tool's folder. All product names and marks belong
   to their owners, and this plugin is not affiliated with them.
 

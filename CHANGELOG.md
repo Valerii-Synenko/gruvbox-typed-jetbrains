@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- File icons for MCP configs (`*.mcp.json`), `CLAUDE*.md`, GitLab folders (`.gitlab*`), GitLab CI (`*.gitlab-ci.yml`, `*.gitlab-ci.yaml`) and `README.md`
+
 ## [0.1.1] - 2026-11-12
 
 ### Added

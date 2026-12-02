@@ -8,12 +8,13 @@ import java.io.File
 class GruvboxTypedFileIconProviderTest : BasePlatformTestCase() {
 
     fun `test icons by file name`() {
-        for (name in listOf("uv.lock", "uv.toml", "poetry.lock", "poetry.toml", "ruff.toml", ".ruff.toml", "ty.toml", "pyrefly.toml", ".gitignore", ".pre-commit-config.yaml", ".pre-commit-hooks.yaml")) {
+        for (name in listOf("uv.lock", "uv.toml", "poetry.lock", "poetry.toml", "ruff.toml", ".ruff.toml", "ty.toml", "pyrefly.toml", ".gitignore", ".pre-commit-config.yaml", ".pre-commit-hooks.yaml",
+            ".mcp.json", "project.mcp.json", "CLAUDE.md", "CLAUDE.local.md", ".gitlab-ci.yml", "deploy.gitlab-ci.yaml", "README.md")) {
             val icon = iconFor(name, isDirectory = false)
             assertNotNull(name, icon)
             assertTrue(name, icon!!.iconWidth > 0)
         }
-        for (name in listOf(".claude", ".codex", ".cursor", ".gemini", ".junie", ".windsurf")) {
+        for (name in listOf(".claude", ".codex", ".cursor", ".gemini", ".junie", ".windsurf", ".gitlab", ".gitlab-templates")) {
             assertNotNull(name, iconFor(name, isDirectory = true))
         }
     }
@@ -37,6 +38,13 @@ class GruvboxTypedFileIconProviderTest : BasePlatformTestCase() {
         assertNull(iconFor(".pre-commit-config.yml", isDirectory = false))
         assertNull(iconFor("config.yaml", isDirectory = false))
         assertNull(iconFor("claude", isDirectory = true))
+        assertNull(iconFor("mcp.json", isDirectory = false))
+        assertNull(iconFor("claude.md", isDirectory = false))
+        assertNull(iconFor("CLAUDE.txt", isDirectory = false))
+        assertNull(iconFor(".gitlab-ci.json", isDirectory = false))
+        assertNull(iconFor("README.rst", isDirectory = false))
+        assertNull(iconFor("gitlab", isDirectory = true))
+        assertNull(iconFor(".gitlab", isDirectory = false))
     }
 
     fun `test icons only with gruvbox typed themes`() {
