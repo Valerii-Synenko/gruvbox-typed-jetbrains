@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-02
+
 ### Added
 
 - File icons for MCP configs (`*.mcp.json`), `CLAUDE*.md`, GitLab folders (`.gitlab*`), GitLab CI (`*.gitlab-ci.yml`, `*.gitlab-ci.yaml`) and `README.md`
@@ -29,6 +31,7 @@
 - Python type hint highlighting with stable colors: "Built-in type in type hint" for `bool`, `list`, `None`, ... and "Type hint" for classes
 - Settings | Editor | Color Scheme | Python Type Hints page
 
-[Unreleased]: https://github.com/Valerii-Synenko/gruvbox-typed-jetbrains/compare/0.1.1...HEAD
+[Unreleased]: https://github.com/Valerii-Synenko/gruvbox-typed-jetbrains/compare/0.1.2...HEAD
+[0.1.2]: https://github.com/Valerii-Synenko/gruvbox-typed-jetbrains/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/Valerii-Synenko/gruvbox-typed-jetbrains/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/Valerii-Synenko/gruvbox-typed-jetbrains/commits/0.1.0
