@@ -9,7 +9,8 @@ import com.intellij.openapi.vfs.VirtualFile
 import javax.swing.Icon
 
 /**
- * File and folder icons for tool files (AI assistant folders, uv, Poetry, Ruff, ty, Pyrefly, `.gitignore`, pre-commit).
+ * File and folder icons for tool files (AI assistant folders, uv, Poetry, Ruff, ty, Pyrefly, `.gitignore`, pre-commit,
+ * MCP, `CLAUDE.md`, GitLab, README).
  * They are part of the Gruvbox Typed look, so they show up only while a Gruvbox Typed UI theme is active.
  */
 class GruvboxTypedFileIconProvider : FileIconProvider, DumbAware {
@@ -24,6 +25,11 @@ class GruvboxTypedFileIconProvider : FileIconProvider, DumbAware {
         private val UV = icon("uv")
         private val POETRY = icon("poetry")
         private val RUFF = icon("ruff")
+        private val FOLDER_GITLAB = icon("folderGitlab")
+        private val MCP = icon("mcp")
+        private val CLAUDE_MD = icon("claudeMd")
+        private val GITLAB_CI = icon("gitlabCi")
+        private val README = icon("readme")
 
         /** AI assistant folders get the standard folder icon with the tool's badge. */
         private val FOLDERS = mapOf(
@@ -49,7 +55,20 @@ class GruvboxTypedFileIconProvider : FileIconProvider, DumbAware {
             ".pre-commit-hooks.yaml" to icon("preCommit"),
         )
 
-        fun iconFor(name: String, isDirectory: Boolean): Icon? = if (isDirectory) FOLDERS[name] else FILES[name]
+        fun iconFor(name: String, isDirectory: Boolean): Icon? =
+            if (isDirectory) FOLDERS[name] ?: folderIconByPattern(name) else FILES[name] ?: fileIconByPattern(name)
+
+        /** `.gitlab`, `.gitlab-templates`, ... */
+        private fun folderIconByPattern(name: String): Icon? = if (".gitlab" in name) FOLDER_GITLAB else null
+
+        /** `.mcp.json`, `CLAUDE.local.md`, `.gitlab-ci.yml`, `deploy.gitlab-ci.yaml`, ... */
+        private fun fileIconByPattern(name: String): Icon? = when {
+            name == "README.md" -> README
+            ".mcp.json" in name -> MCP
+            name.endsWith(".md") && "CLAUDE" in name -> CLAUDE_MD
+            ".gitlab-ci" in name && (name.endsWith(".yml") || name.endsWith(".yaml")) -> GITLAB_CI
+            else -> null
+        }
 
         fun isGruvboxTypedThemeActive(): Boolean = LafManager.getInstance().currentUIThemeLookAndFeel?.id in THEME_IDS
 
